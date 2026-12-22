@@ -39,10 +39,10 @@
     const OWNER = "YulianaYakov";
     const REPO = "malika";
     const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/links.json`;
-    const SITE = `https://${OWNER}.github.io/${REPO}/`;
+    const SITE = https://${OWNER}.github.io/${REPO}/;
 
     const $ = id => document.getElementById(id);
-    try { $("token").value = localStorage.getItem("gh_token") || ""; } catch {}
+    try { $("token").value = localStorage.getItem("gh_token")  ""; } catch {}
 
     const showToken = show => { $("tokenBox").hidden = !show; $("change").hidden = show; };
     showToken(!$("token").value);
@@ -68,7 +68,7 @@
         headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
       });
       if (res.status === 401) throw new Error("Токен неверный или просрочен.");
-      if (res.status === 403 || res.status === 404) throw new Error("Нет доступа. Проверьте права токена и наличие links.json.");
+      if (res.status === 403  res.status === 404) throw new Error("Нет доступа. Проверьте права токена и наличие links.json.");
       if (!res.ok) throw new Error("Ошибка GitHub: " + res.status + ". Попробуйте ещё раз.");
       return res.json();
     }
